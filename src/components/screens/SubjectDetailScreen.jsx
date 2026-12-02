@@ -30,7 +30,6 @@ export default function SubjectDetailScreen({ subject, onNavigate, onComplete })
         <div className="lesson-photo-frame">
           <button className="lesson-photo" onClick={nextFact} aria-disabled={isLastStep} aria-label={isLastStep ? 'Final plant photo — all discoveries explored' : 'Show the next plant photo and facts'}>
             <AnnotatedPlantImage key={lesson.image.src} image={lesson.image} annotation={lesson.annotation} />
-            {!isLastStep && <span className="keep-going-tag" aria-hidden="true">Click me to keep going!</span>}
           </button>
           <button className="lesson-zoom" onClick={() => setZoomed(true)} aria-label="Enlarge image" title="Enlarge image">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="M10 7v6M7 10h6M15 15l5.5 5.5" /></svg>
