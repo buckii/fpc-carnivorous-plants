@@ -1642,3 +1642,19 @@ html, body, #root { height: 100%; min-height: 0; overflow: hidden; }
 .welcome-go:hover { background: #F99F1C; transform: translateY(-2px); }
 .welcome-go:focus-visible { outline: 4px solid #572700; outline-offset: 3px; }
 .welcome-cursor { position: absolute; right: -28px; bottom: -22px; width: 58px; height: 58px; pointer-events: none; }
+
+/* ---------- TV video page after the final Sundew / Venus Flytrap discovery ---------- */
+.video-page-content { align-items: center; justify-content: center; text-align: center; gap: 1rem; }
+.video-page-title { font-family: 'Bree Serif', 'Droid Serif', Georgia, serif; font-weight: 400; color: #572700; font-size: clamp(1.3rem, 2.6vw, 2rem); margin: 0; }
+.video-tv { display: flex; flex-direction: column; align-items: center; width: min(640px, 92vw, 105dvh); text-decoration: none; cursor: pointer; }
+.video-tv-screen { display: block; width: 100%; aspect-ratio: 16 / 10; background: #000; border: clamp(10px, 1.8vw, 16px) solid #3f3533; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 0 #F8971D; transition: box-shadow .2s, transform .2s; }
+.video-tv-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-tv:hover .video-tv-screen, .video-tv:focus-visible .video-tv-screen { box-shadow: 0 0 0 6px #F8971D; transform: scale(1.01); }
+.video-tv:focus-visible { outline: none; }
+.video-tv-stand { position: relative; display: block; width: 62%; height: clamp(26px, 4vw, 40px); }
+.video-tv-stand span { position: absolute; top: 0; width: 46%; height: 12px; background: #3f3533; border-radius: 6px; }
+.video-tv-stand span:first-child { left: 4%; transform-origin: right center; transform: rotate(-14deg) translateY(14px); }
+.video-tv-stand span:last-child { right: 4%; transform-origin: left center; transform: rotate(14deg) translateY(14px); }
+.video-page-back { background: #F8971D; color: #572700; border: 0; border-radius: 999px; min-height: 52px; padding: .75rem 1.5rem; font: 400 clamp(1rem, 1.5vw, 1.2rem) 'Bree Serif', 'Droid Serif', Georgia, serif; cursor: pointer; transition: background .2s, transform .2s; }
+.video-page-back:hover { background: #F99F1C; transform: translateY(-2px); }
+.video-page-back:focus-visible { outline: 3px solid #572700; outline-offset: 3px; }

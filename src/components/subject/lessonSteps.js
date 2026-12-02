@@ -15,10 +15,7 @@ export function createLessonSteps(subject) {
     if (section.items) section.items.forEach(item => addStep(section.heading, item, section.image))
     else addStep(section.heading, section.body, section.image)
   })
-  if (subject.video) addStep('Watch & discover', subject.video.title, {
-    src: subject.video.image,
-    alt: `${subject.name} video preview from the original slides`,
-  }, subject.video)
+  // Videos have their own TV page after the final discovery.
   const annotatedSteps = []
   steps.forEach((step, index) => {
     const annotation = subject.partAnnotations?.[index + 1]
