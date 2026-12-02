@@ -411,8 +411,9 @@
       "type": "scene",
       "backTarget": "home",
       "headerTitle": "Information Center",
-      "heading": "Information Center",
-      "introText": "Meet Mr. Fly! Choose a plant, then click its picture to explore every photo and fact. Back to the Information Center unlocks after the final discovery. Finish all five plants to unlock the challenge.",
+      "heading": "Welcome to the Information Center!!",
+      "introText": "Discover each plant by clicking on the one you would like to discover first! While discovering, click the image shown to get through all the information. In order to move on, you have to click through all of the sections in each plant.",
+      "discoverLabel": "Click me to discover!",
       "completionText": "All five plants explored! Follow the brown arrow to THE BOG.",
       "progressLabel": "Plants discovered:"
     },
