@@ -1658,3 +1658,6 @@ html, body, #root { height: 100%; min-height: 0; overflow: hidden; }
 .video-page-back { background: #F8971D; color: #572700; border: 0; border-radius: 999px; min-height: 52px; padding: .75rem 1.5rem; font: 400 clamp(1rem, 1.5vw, 1.2rem) 'Bree Serif', 'Droid Serif', Georgia, serif; cursor: pointer; transition: background .2s, transform .2s; }
 .video-page-back:hover { background: #F99F1C; transform: translateY(-2px); }
 .video-page-back:focus-visible { outline: 3px solid #572700; outline-offset: 3px; }
+/* No colored box behind the TV on the video page. */
+.video-page, .video-page .plant-content, .video-page-content, .video-tv { background: transparent !important; box-shadow: none; border: 0; padding: 0; }
+.video-page .plant-content { background: #F0E9D9 !important; }
