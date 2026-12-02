@@ -1548,3 +1548,81 @@ html, body, #root { height: 100%; min-height: 0; overflow: hidden; }
 /* Give only the Butterwort identification rounds the entire viewport. */
 .viewport-content .challenge-screen--identify + .site-footer { display: none; }
 .viewport-content .challenge-screen--identify .identification { height: 100dvh; min-height: 100dvh; background-size: contain; }
+
+/* ---------- Information Center (forest background + translucent teal panel) ---------- */
+.viewport-frame:has(.info-center) { background: url('/images/original/1-image4.jpg') center / cover no-repeat; }
+.screen.info-center { background: transparent; }
+.viewport-content .info-center .site-header,
+.viewport-content .info-center + .site-footer { background: rgba(240, 233, 217, .86); backdrop-filter: blur(8px); }
+.info-center-inner { max-width: 1240px; margin: 0 auto; padding: 1.5rem; }
+.info-center-panel { background: rgba(0, 102, 130, .78); backdrop-filter: blur(3px); border-radius: 4px; padding: 1.5rem 1.75rem 2rem; color: #fff; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.info-center-panel h1 { font-family: 'Droid Serif', Georgia, serif; font-weight: 700; color: #fff; font-size: clamp(1.8rem, 4.2vw, 3.1rem); line-height: 1.15; margin: 0 0 .6rem; }
+.info-center-intro { font-family: 'Droid Serif', Georgia, serif; font-weight: 700; color: #fff; font-size: clamp(.85rem, 1.25vw, 1.05rem); line-height: 1.45; max-width: 1050px; margin: 0 auto 1.25rem; }
+.info-center-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.6rem, 1.8vw, 1.25rem); }
+.info-plant-card { position: relative; background: #fff; border-radius: 22px; padding: .9rem .7rem 1.4rem; display: flex; flex-direction: column; align-items: center; color: #572700; }
+.info-plant-number { font-family: 'Droid Serif', Georgia, serif; font-size: clamp(1rem, 1.6vw, 1.3rem); margin-bottom: .4rem; color: #572700; }
+.info-plant-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 22px; display: block; background: #F0E9D9; }
+.info-plant-card h2 { font-family: 'Droid Serif', Georgia, serif; font-weight: 400; color: #572700; font-size: clamp(1.05rem, 1.7vw, 1.4rem); margin: .75rem 0 .2rem; }
+.info-plant-latin { font-family: 'Droid Serif', Georgia, serif; font-size: clamp(.75rem, 1vw, .9rem); color: #572700; margin: 0 0 1rem; }
+.info-plant-button { margin-top: auto; border: 0; border-radius: 999px; background: #F0E9D9; color: #572700; font: 400 clamp(.8rem, 1vw, .95rem) 'Droid Serif', Georgia, serif; padding: .75rem 1rem; min-height: 44px; width: 100%; max-width: 160px; cursor: pointer; transition: background .2s, transform .2s; }
+.info-plant-button:hover { background: #DBD095; transform: translateY(-2px); }
+.info-plant-button:focus-visible { outline: 3px solid #F8971D; outline-offset: 3px; }
+.info-plant-card.complete img { filter: grayscale(.6) blur(2px); opacity: .55; }
+.info-plant-card.complete .info-plant-button { background: #DBD095; }
+.info-center-progress { margin: 1.25rem 0 0; color: #fff; }
+.info-center-progress p { color: #fff; font-family: 'Droid Serif', Georgia, serif; margin: .25rem 0; }
+.info-center-progress .bog-entry-arrow { color: #F0E9D9; }
+.viewport-content .info-center-progress .bog-entry-arrow svg { width: 140px; }
+@media (max-width: 760px) {
+  .info-center-inner { padding: .75rem; }
+  .info-center-panel { padding: 1rem .75rem 1.25rem; }
+  .info-center-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info-plant-card:last-child { grid-column: 1 / -1; max-width: 50%; justify-self: center; width: 100%; }
+}
+/* The entire Information Center card, including its photo, opens the plant. */
+.info-plant-card { padding: 0; transition: transform .2s, box-shadow .2s; }
+.info-plant-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+.info-plant-link { all: unset; box-sizing: border-box; width: 100%; height: 100%; padding: .9rem .7rem 1.4rem; display: flex; flex-direction: column; align-items: center; text-align: center; color: #572700; cursor: pointer; border-radius: 22px; }
+.info-plant-link:focus-visible { outline: 4px solid #F8971D; outline-offset: 3px; }
+.info-plant-name { display: block; font-family: 'Droid Serif', Georgia, serif; color: #572700; font-size: clamp(1.05rem, 1.7vw, 1.4rem); margin: .75rem 0 .2rem; }
+.info-plant-latin { display: block; }
+.info-plant-button { display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.info-plant-link:hover .info-plant-button { background: #DBD095; }
+
+/* ---------- Discovery layout following the supplied example ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.guided-lesson .plant-content { background: #F0E9D9; max-width: 1400px; margin: 0 auto; }
+.discovery-instruction { font-family: 'Droid Serif', Georgia, serif; color: #572700; font-size: clamp(.95rem, 1.4vw, 1.2rem); line-height: 1.45; margin: 0 0 .9rem; padding-left: clamp(0rem, 4vw, 3rem); max-width: 1000px; }
+.viewport-content .guided-lesson .photo-lesson { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1rem, 3vw, 2.25rem); min-height: calc(100dvh - 190px); align-items: stretch; }
+.lesson-photo-frame { position: relative; grid-column: 2; grid-row: 1; min-height: 0; overflow: hidden; }
+.viewport-content .guided-lesson .lesson-photo-frame .lesson-photo { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
+.viewport-content .guided-lesson .lesson-caption { grid-column: 1; grid-row: 1; margin: 0; background: #fff; border: 2px solid #572700; border-radius: 0; padding: clamp(1rem, 2.2vw, 1.75rem); color: #572700; }
+.guided-lesson .lesson-caption .eyebrow { font-family: 'Droid Serif', Georgia, serif; color: #572700; font-size: clamp(1rem, 1.5vw, 1.3rem); letter-spacing: .02em; text-transform: uppercase; margin-bottom: .25rem; }
+.viewport-content .guided-lesson .lesson-caption h2 { font-family: 'Droid Serif', Georgia, serif; font-weight: 400; color: #572700; font-size: clamp(1rem, 1.5vw, 1.3rem); line-height: 1.4; margin: 0 0 1.25rem; }
+.guided-lesson .discovery-fact { font-family: 'Droid Serif', Georgia, serif; color: #572700; font-size: clamp(1.3rem, 2.3vw, 2rem); line-height: 1.4; }
+.guided-lesson .lesson-controls { margin-top: auto; padding-top: 1rem; }
+.guided-lesson .lesson-caption .lesson-previous { background: #006682; color: #fff; border: 0; border-radius: 999px; padding: .8rem 1.6rem; font-family: 'Droid Serif', Georgia, serif; font-weight: 700; }
+.guided-lesson .lesson-caption .lesson-previous:hover:not(:disabled) { background: #572700; }
+.guided-lesson .lesson-caption .lesson-previous:disabled { opacity: .45; cursor: not-allowed; }
+.guided-lesson .lesson-lock { font-size: .9rem; font-weight: 400; color: #935D3C; }
+.keep-going-tag { position: absolute; top: 14px; right: 68px; left: auto; bottom: auto; background: #fff; color: #572700; font: 400 clamp(.75rem, 1vw, .95rem) 'Droid Serif', Georgia, serif; padding: .55rem 1rem; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.2); pointer-events: none; white-space: nowrap; }
+.guided-lesson .lesson-photo span.keep-going-tag { background: #fff; color: #572700; top: 14px; right: 68px; left: auto; bottom: auto; padding: .55rem 1rem; }
+.lesson-zoom { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #572700; display: grid; place-items: center; cursor: zoom-in; box-shadow: 0 2px 8px rgba(0,0,0,.25); transition: transform .2s, background .2s; }
+.lesson-zoom svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.lesson-zoom:hover { transform: scale(1.08); background: #F0E9D9; }
+.lesson-zoom:focus-visible { outline: 3px solid #F8971D; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .discovery-instruction { padding-left: 0; font-size: .9rem; margin-bottom: .5rem; }
+  .viewport-content .guided-lesson .photo-lesson { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: .6rem; }
+  .lesson-photo-frame { grid-column: 1; grid-row: 1; min-height: 45dvh; }
+  .viewport-content .guided-lesson .lesson-caption { grid-column: 1; grid-row: 2; }
+  .guided-lesson .discovery-fact { font-size: 1.15rem; }
+  .keep-going-tag { top: 10px; right: 62px; }
+}
+@media (max-width: 700px) { .guided-lesson .lesson-photo span.keep-going-tag { top: 10px; right: 62px; } }
+/* A copy of the photo's "Click me to keep going!" tag beside Previous. */
+.guided-lesson .lesson-controls { align-items: center; gap: .75rem; }
+.keep-going-button { background: #fff; color: #572700; font: 400 clamp(.85rem, 1.1vw, 1rem) 'Droid Serif', Georgia, serif; padding: .8rem 1.4rem; min-height: 52px; border-radius: 999px; border: 0; box-shadow: 0 2px 8px rgba(0,0,0,.2); cursor: pointer; transition: background .2s, transform .2s; }
+.keep-going-button:hover { background: #F0E9D9; transform: translateY(-2px); }
+.keep-going-button:focus-visible { outline: 3px solid #F8971D; outline-offset: 3px; }
+@media (max-width: 700px) { .keep-going-button { min-height: 48px; padding: .65rem 1rem; } }
