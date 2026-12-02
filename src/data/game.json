@@ -824,7 +824,8 @@
       "video": {
         "url": "https://www.youtube.com/watch?v=ArBZzrV3xww",
         "image": "images/original/3-image1.jpg",
-        "title": "Check out sundews in action!"
+        "title": "Check out sundews in action!",
+        "prompt": "Click the TV to watch a video about Sundews In Action!"
       },
       "partAnnotations": {
         "1": {
@@ -982,7 +983,8 @@
       "video": {
         "url": "https://www.youtube.com/watch?v=O7eQKSf0LmY",
         "image": "images/original/3-image3.jpg",
-        "title": "Let’s watch a Venus Flytrap catch its prey!"
+        "title": "Let’s watch a Venus Flytrap catch its prey!",
+        "prompt": "Click the TV to watch a video about a Venus Flytrap catching its prey!"
       },
       "partAnnotations": {
         "1": {

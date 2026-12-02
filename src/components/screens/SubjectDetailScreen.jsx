@@ -9,17 +9,37 @@ export default function SubjectDetailScreen({ subject, onNavigate, onComplete })
   const [step, setStep] = useState(0)
   const [furthestStep, setFurthestStep] = useState(0)
   const [zoomed, setZoomed] = useState(false)
+  const [showVideo, setShowVideo] = useState(false)
   const lesson = steps[step]
-  const isLastStep = step === steps.length - 1
-  const completed = furthestStep === steps.length - 1
+  const video = subject.video
+  const isLastDiscovery = step === steps.length - 1
+  const isLastStep = isLastDiscovery && !video
+  const completed = video ? showVideo : furthestStep === steps.length - 1
 
   function nextFact() {
+    if (isLastDiscovery && video) {
+      setShowVideo(true)
+      onComplete(subject.id)
+      return
+    }
     if (isLastStep) return
     const next = step + 1
     setStep(next)
     setFurthestStep(previous => Math.max(previous, next))
-    if (next === steps.length - 1) onComplete(subject.id)
+    if (next === steps.length - 1 && !video) onComplete(subject.id)
   }
+
+  if (showVideo) return <div className="screen active plant-screen guided-lesson video-page">
+    <SiteHeader title={subject.name} backTarget="scene" onNavigate={onNavigate} />
+    <main className="plant-content video-page-content">
+      <h1 className="video-page-title">{video.prompt || video.title}</h1>
+      <a className="video-tv" href={video.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch video: ${video.title} (opens YouTube in a new tab)`}>
+        <span className="video-tv-screen"><img src={video.image} alt="" /></span>
+        <span className="video-tv-stand" aria-hidden="true"><span /><span /></span>
+      </a>
+      <button className="video-page-back" onClick={() => onNavigate('scene')}>⟵ Back to Information Center</button>
+    </main>
+  </div>
 
   return <div className="screen active plant-screen guided-lesson">
     <SiteHeader title={subject.name} backTarget={completed ? 'scene' : undefined} onNavigate={onNavigate} />
@@ -40,8 +60,7 @@ export default function SubjectDetailScreen({ subject, onNavigate, onComplete })
             <p className="eyebrow">Discovery {step + 1} of {steps.length}</p>
             <h2>{lesson.heading}</h2>
             <p className="discovery-fact" dangerouslySetInnerHTML={{ __html: lesson.body }} />
-            {lesson.video && <a className="btn btn-primary lesson-video" href={lesson.video.url} target="_blank" rel="noopener noreferrer">Watch video ↗ <span>(opens in a new tab)</span></a>}
-          </div>
+                      </div>
           <div className="lesson-controls">
             <button className="btn btn-secondary lesson-previous" disabled={step === 0} onClick={() => setStep(step - 1)}>← Previous</button>
             {!isLastStep && <button className="keep-going-button" onClick={nextFact}>Click me to keep going!</button>}
