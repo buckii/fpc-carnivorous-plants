@@ -53,7 +53,7 @@
       "buttons": [
         {
           "label": "Start Exploring",
-          "target": "scene",
+          "target": "welcome",
           "variant": "primary"
         },
         {
@@ -107,7 +107,7 @@
       ],
       "cta": {
         "label": "Start Exploring",
-        "target": "scene",
+        "target": "welcome",
         "variant": "primary"
       }
     },
@@ -406,6 +406,22 @@
           "body": "Make a pitcher trap from a paper cup and label the structures that help it capture insects."
         }
       ]
+    },
+    "welcome": {
+      "type": "welcome",
+      "mascotImage": {
+        "src": "images/slide-07-mr-fly-character.png",
+        "alt": "Mr. Fly, your guide"
+      },
+      "lines": [
+        "Hello young explorers, I’m Mr Fly!",
+        "While exploring, you will click the plants, read cool facts, and test your knowledge through games!",
+        "Can you discover them all?"
+      ],
+      "button": {
+        "label": "Lets Go!",
+        "target": "scene"
+      }
     },
     "scene": {
       "type": "scene",

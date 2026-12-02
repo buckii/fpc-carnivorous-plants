@@ -96,3 +96,5 @@ The Information Center now follows the user-supplied mockup: the forest photogra
 Each Information Center plant card is a single button. The photo, white card area, and "Click me to discover!" label all open that plant's lesson.
 
 Discovery pages follow a later user example. An instruction line runs across the top. A white, dark-brown-bordered fact box with a teal Previous button sits on the left, and the photo is on the right. The "Enlarge image" button is now a small magnifying-glass icon in the photo's top-right corner and opens the same image viewer. A "Click me to keep going!" tag sits beside it, except on the final discovery.
+
+A Mr. Fly welcome page (screen `welcome`) now sits between the start page and the Information Center, following a user mockup. It shows the forest background, Mr. Fly in a cream circle, his greeting in a translucent cream panel, and an orange "Lets Go!" button that opens the Information Center.
