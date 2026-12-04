@@ -462,6 +462,21 @@
   "subjects": [
     {
       "id": "bladderwort",
+      "quiz": {
+        "title": "Quiz Time!",
+        "subtitle": "Answer all 5 questions to move on.",
+        "retryMessage": "Not quite! Try again!",
+        "doneTitle": "Great Job!",
+        "doneText": "You finished my quiz!",
+        "doneButton": "Click here to go back to Information Center!",
+        "questions": [
+          { "question": "What happens when prey touches the trigger hairs of a Bladderwort?", "answers": ["The bladder opens and sucks it in!", "The leaves slowly curl inward to crush the prey."], "correct": 0 },
+          { "question": "How many Bladderwort species are there worldwide?", "answers": ["1,200", "230"], "correct": 1 },
+          { "question": "Where are Bladderworts located?", "answers": ["Underwater because they’re aquatic!", "They can live both on land and water"], "correct": 1 },
+          { "question": "What is the color of the flowers produced?", "answers": ["Yellow, purple, or white", "Just yellow!"], "correct": 0 },
+          { "question": "How long does the trapping action take?", "answers": ["1000 seconds", "1/1000<sup>th</sup> of a second"], "correct": 1 }
+        ]
+      },
       "name": "Bladderwort",
       "subtitle": "Utricularia",
       "backTarget": "scene",

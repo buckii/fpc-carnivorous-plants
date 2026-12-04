@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import SiteHeader from '../layout/SiteHeader.jsx'
 import ImageViewer from '../subject/ImageViewer.jsx'
 import AnnotatedPlantImage from '../subject/AnnotatedPlantImage.jsx'
+import LessonQuiz from '../subject/LessonQuiz.jsx'
 import { createLessonSteps } from '../subject/lessonSteps.js'
 
 export default function SubjectDetailScreen({ subject, onNavigate, onComplete }) {
@@ -10,6 +11,7 @@ export default function SubjectDetailScreen({ subject, onNavigate, onComplete })
   const [furthestStep, setFurthestStep] = useState(0)
   const [zoomed, setZoomed] = useState(false)
   const [showVideo, setShowVideo] = useState(false)
+  const [showQuiz, setShowQuiz] = useState(false)
   const lesson = steps[step]
   const video = subject.video
   const isLastDiscovery = step === steps.length - 1
@@ -28,6 +30,8 @@ export default function SubjectDetailScreen({ subject, onNavigate, onComplete })
     setFurthestStep(previous => Math.max(previous, next))
     if (next === steps.length - 1 && !video) onComplete(subject.id)
   }
+
+  if (showQuiz) return <LessonQuiz subject={subject} quiz={subject.quiz} onNavigate={onNavigate} />
 
   if (showVideo) return <div className="screen active plant-screen guided-lesson video-page">
     <SiteHeader title={subject.name} backTarget="scene" onNavigate={onNavigate} />
@@ -65,7 +69,7 @@ export default function SubjectDetailScreen({ subject, onNavigate, onComplete })
             <button className="btn btn-secondary lesson-previous" disabled={step === 0} onClick={() => setStep(step - 1)}>← Previous</button>
             {!isLastStep && <button className="keep-going-button" onClick={nextFact}>Click me to keep going!</button>}
           </div>
-          {completed ? <button className="btn btn-primary lesson-return" onClick={() => onNavigate('scene')}>Back to the Information Center</button> : <p className="lesson-lock">Back to the Information Center unlocks after all {steps.length} discoveries.</p>}
+          {completed ? (subject.quiz ? <button className="btn btn-primary lesson-return" onClick={() => setShowQuiz(true)}>Take Quiz!</button> : <button className="btn btn-primary lesson-return" onClick={() => onNavigate('scene')}>Back to the Information Center</button>) : <p className="lesson-lock">Back to the Information Center unlocks after all {steps.length} discoveries.</p>}
         </div>
       </div>
       {zoomed && <ImageViewer image={lesson.image} onClose={() => setZoomed(false)} />}

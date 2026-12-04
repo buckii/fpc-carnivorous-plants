@@ -1661,3 +1661,30 @@ html, body, #root { height: 100%; min-height: 0; overflow: hidden; }
 /* No colored box behind the TV on the video page. */
 .video-page, .video-page .plant-content, .video-page-content, .video-tv { background: transparent !important; box-shadow: none; border: 0; padding: 0; }
 .video-page .plant-content { background: #F0E9D9 !important; }
+
+/* ---------- Mr. Fly quiz after the Bladderwort discoveries ---------- */
+.quiz-content { align-items: center; text-align: center; max-width: 820px; }
+.quiz-content, .quiz-content * { font-family: 'Bree Serif', 'Droid Serif', Georgia, serif; }
+.quiz-title { font-weight: 400; color: #572700; font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.4; margin: 0 0 .5rem; }
+.quiz-title span { display: block; }
+.quiz-bubble { position: relative; width: 100%; background: #fff; border: 6px solid #000; border-radius: 36px; padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1rem, 4vw, 2.25rem); text-align: left; min-height: 220px; }
+.quiz-bubble::before, .quiz-bubble::after { content: ''; position: absolute; left: 13%; width: 0; height: 0; border-style: solid; }
+.quiz-bubble::before { bottom: -62px; border-width: 0 0 62px 48px; border-color: transparent transparent transparent #000; transform: skewX(-12deg); }
+.quiz-bubble::after { bottom: -48px; left: calc(13% + 6px); border-width: 0 0 50px 36px; border-color: transparent transparent transparent #fff; transform: skewX(-12deg); }
+.quiz-bubble h2 { font-weight: 400; color: #572700; font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.45; margin: 0 0 1rem; }
+.quiz-answers { display: flex; flex-direction: column; gap: .6rem; max-width: 450px; margin: 0 auto; }
+.quiz-answer { background: #F8971D; color: #572700; border: 0; border-radius: 14px; padding: .65rem 1.25rem; min-height: 48px; text-align: left; font-size: clamp(1rem, 1.6vw, 1.2rem); cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.quiz-answer:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 0 3px #572700; }
+.quiz-answer:disabled { cursor: default; opacity: .7; }
+.quiz-answer.correct { opacity: 1; box-shadow: 0 0 0 4px #77833C; }
+.quiz-done { text-align: center; }
+.quiz-done h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); margin: 0; }
+.quiz-done p { color: #572700; font-size: clamp(1.6rem, 3.2vw, 2.4rem); margin: 0 0 1rem; }
+.quiz-done-button { text-align: center; padding: .9rem 1rem; }
+.quiz-footer { position: relative; width: 100%; display: flex; justify-content: center; margin-top: .75rem; min-height: 80px; }
+.quiz-fly { position: absolute; left: -2%; top: 0; width: clamp(80px, 12vw, 120px); transform: scaleX(-1); mix-blend-mode: multiply; }
+.quiz-stars { display: flex; gap: .4rem; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; color: #000; }
+.quiz-stars span { transition: transform .3s; }
+.quiz-stars span.filled { transform: scale(1.08); }
+.quiz-message { min-height: 1.6em; margin: .4rem 0 0; color: #9C2F31; font-size: clamp(1.1rem, 2vw, 1.4rem); }
+@media (max-width: 600px) { .quiz-fly { position: static; width: 70px; margin-right: .5rem; } .quiz-footer { align-items: center; } }
