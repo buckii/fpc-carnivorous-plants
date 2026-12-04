@@ -623,6 +623,12 @@
     },
     {
       "id": "pitcher-plant",
+      "joke": {
+        "setup": "What did the pitcher plant say to the fly?",
+        "punchline": "Want to see my new indoor swimming pool?",
+        "reply": "no thanks",
+        "button": "Click here to go back to the Information Center"
+      },
       "name": "Pitcher Plant",
       "subtitle": "Sarracenia",
       "backTarget": "scene",
