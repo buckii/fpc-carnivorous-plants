@@ -3,6 +3,7 @@ import SiteHeader from '../layout/SiteHeader.jsx'
 import ImageViewer from '../subject/ImageViewer.jsx'
 import AnnotatedPlantImage from '../subject/AnnotatedPlantImage.jsx'
 import LessonQuiz from '../subject/LessonQuiz.jsx'
+import PlantJoke from '../subject/PlantJoke.jsx'
 import { createLessonSteps } from '../subject/lessonSteps.js'
 
 export default function SubjectDetailScreen({ subject, onNavigate, onComplete }) {
@@ -12,13 +13,20 @@ export default function SubjectDetailScreen({ subject, onNavigate, onComplete })
   const [zoomed, setZoomed] = useState(false)
   const [showVideo, setShowVideo] = useState(false)
   const [showQuiz, setShowQuiz] = useState(false)
+  const [showJoke, setShowJoke] = useState(false)
+  const joke = subject.joke
   const lesson = steps[step]
   const video = subject.video
   const isLastDiscovery = step === steps.length - 1
-  const isLastStep = isLastDiscovery && !video
-  const completed = video ? showVideo : furthestStep === steps.length - 1
+  const isLastStep = isLastDiscovery && !video && !joke
+  const completed = video ? showVideo : joke ? showJoke : furthestStep === steps.length - 1
 
   function nextFact() {
+    if (isLastDiscovery && joke) {
+      setShowJoke(true)
+      onComplete(subject.id)
+      return
+    }
     if (isLastDiscovery && video) {
       setShowVideo(true)
       onComplete(subject.id)
@@ -28,8 +36,10 @@ export default function SubjectDetailScreen({ subject, onNavigate, onComplete })
     const next = step + 1
     setStep(next)
     setFurthestStep(previous => Math.max(previous, next))
-    if (next === steps.length - 1 && !video) onComplete(subject.id)
+    if (next === steps.length - 1 && !video && !joke) onComplete(subject.id)
   }
+
+  if (showJoke) return <PlantJoke joke={joke} onNavigate={onNavigate} />
 
   if (showQuiz) return <LessonQuiz subject={subject} quiz={subject.quiz} onNavigate={onNavigate} />
 
@@ -69,7 +79,7 @@ export default function SubjectDetailScreen({ subject, onNavigate, onComplete })
             <button className="btn btn-secondary lesson-previous" disabled={step === 0} onClick={() => setStep(step - 1)}>← Previous</button>
             {!isLastStep && <button className="keep-going-button" onClick={nextFact}>Click me to keep going!</button>}
           </div>
-          {completed ? (subject.quiz ? <button className="btn btn-primary lesson-return" onClick={() => setShowQuiz(true)}>Take Quiz!</button> : <button className="btn btn-primary lesson-return" onClick={() => onNavigate('scene')}>Back to the Information Center</button>) : <p className="lesson-lock">Back to the Information Center unlocks after all {steps.length} discoveries.</p>}
+          {joke ? null : completed ? (subject.quiz ? <button className="btn btn-primary lesson-return" onClick={() => setShowQuiz(true)}>Take Quiz!</button> : <button className="btn btn-primary lesson-return" onClick={() => onNavigate('scene')}>Back to the Information Center</button>) : <p className="lesson-lock">Back to the Information Center unlocks after all {steps.length} discoveries.</p>}
         </div>
       </div>
       {zoomed && <ImageViewer image={lesson.image} onClose={() => setZoomed(false)} />}
