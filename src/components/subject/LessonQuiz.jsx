@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import SiteHeader from '../layout/SiteHeader.jsx'
 
-const NEXT_QUESTION_DELAY = 5000
+const NEXT_QUESTION_DELAY = 2000
 
 export default function LessonQuiz({ subject, quiz, onNavigate }) {
   const [index, setIndex] = useState(0)
