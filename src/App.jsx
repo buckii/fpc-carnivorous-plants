@@ -8,6 +8,7 @@ import GuideHubScreen from './components/screens/GuideHubScreen.jsx'
 import ResourcesScreen from './components/screens/ResourcesScreen.jsx'
 import TipsScreen from './components/screens/TipsScreen.jsx'
 import PromptsScreen from './components/screens/PromptsScreen.jsx'
+import WelcomeScreen from './components/screens/WelcomeScreen.jsx'
 import SceneScreen from './components/screens/SceneScreen.jsx'
 import SubjectDetailScreen from './components/screens/SubjectDetailScreen.jsx'
 import EndScreen from './components/screens/EndScreen.jsx'
@@ -23,6 +24,7 @@ const screenComponentMap = {
   'additional-resources': ResourcesScreen,
   'tips-tricks': TipsScreen,
   'prompts-projects': PromptsScreen,
+  welcome: WelcomeScreen,
   [sceneScreenId]: SceneScreen,
   [endScreenId]: EndScreen,
 }
@@ -112,7 +114,7 @@ export default function App() {
   return (
     <>
       {screenElement}
-      {currentScreen !== endScreenId && <SiteFooter text={meta.footerText} />}
+      {currentScreen !== endScreenId && currentScreen !== 'welcome' && <SiteFooter text={meta.footerText} />}
     </>
   )
 }

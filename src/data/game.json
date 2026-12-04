@@ -53,7 +53,7 @@
       "buttons": [
         {
           "label": "Start Exploring",
-          "target": "scene",
+          "target": "welcome",
           "variant": "primary"
         },
         {
@@ -107,7 +107,7 @@
       ],
       "cta": {
         "label": "Start Exploring",
-        "target": "scene",
+        "target": "welcome",
         "variant": "primary"
       }
     },
@@ -407,12 +407,29 @@
         }
       ]
     },
+    "welcome": {
+      "type": "welcome",
+      "mascotImage": {
+        "src": "images/slide-07-mr-fly-character.png",
+        "alt": "Mr. Fly, your guide"
+      },
+      "lines": [
+        "Hello young explorers, I’m Mr Fly!",
+        "While exploring, you will click the plants, read cool facts, and test your knowledge through games!",
+        "Can you discover them all?"
+      ],
+      "button": {
+        "label": "Lets Go!",
+        "target": "scene"
+      }
+    },
     "scene": {
       "type": "scene",
       "backTarget": "home",
       "headerTitle": "Information Center",
-      "heading": "Information Center",
-      "introText": "Meet Mr. Fly! Choose a plant, then click its picture to explore every photo and fact. Back to the Information Center unlocks after the final discovery. Finish all five plants to unlock the challenge.",
+      "heading": "Welcome to the Information Center!!",
+      "introText": "Discover each plant by clicking on the one you would like to discover first! While discovering, click the image shown to get through all the information. In order to move on, you have to click through all of the sections in each plant.",
+      "discoverLabel": "Click me to discover!",
       "completionText": "All five plants explored! Follow the brown arrow to THE BOG.",
       "progressLabel": "Plants discovered:"
     },
@@ -445,6 +462,21 @@
   "subjects": [
     {
       "id": "bladderwort",
+      "quiz": {
+        "title": "Quiz Time!",
+        "subtitle": "Answer all 5 questions to move on.",
+        "retryMessage": "Not quite! Try again!",
+        "doneTitle": "Great Job!",
+        "doneText": "You finished my quiz!",
+        "doneButton": "Click here to go back to Information Center!",
+        "questions": [
+          { "question": "What happens when prey touches the trigger hairs of a Bladderwort?", "answers": ["The bladder opens and sucks it in!", "The leaves slowly curl inward to crush the prey."], "correct": 0 },
+          { "question": "How many Bladderwort species are there worldwide?", "answers": ["1,200", "230"], "correct": 1 },
+          { "question": "Where are Bladderworts located?", "answers": ["Underwater because they’re aquatic!", "They can live both on land and water"], "correct": 1 },
+          { "question": "What is the color of the flowers produced?", "answers": ["Yellow, purple, or white", "Just yellow!"], "correct": 0 },
+          { "question": "How long does the trapping action take?", "answers": ["1000 seconds", "1/1000<sup>th</sup> of a second"], "correct": 1 }
+        ]
+      },
       "name": "Bladderwort",
       "subtitle": "Utricularia",
       "backTarget": "scene",
@@ -591,6 +623,12 @@
     },
     {
       "id": "pitcher-plant",
+      "joke": {
+        "setup": "What did the pitcher plant say to the fly?",
+        "punchline": "Want to see my new indoor swimming pool?",
+        "reply": "no thanks",
+        "button": "Click here to go back to the Information Center"
+      },
       "name": "Pitcher Plant",
       "subtitle": "Sarracenia",
       "backTarget": "scene",
@@ -807,7 +845,8 @@
       "video": {
         "url": "https://www.youtube.com/watch?v=ArBZzrV3xww",
         "image": "images/original/3-image1.jpg",
-        "title": "Check out sundews in action!"
+        "title": "Check out sundews in action!",
+        "prompt": "Click the TV to watch a video about Sundews In Action!"
       },
       "partAnnotations": {
         "1": {
@@ -965,7 +1004,8 @@
       "video": {
         "url": "https://www.youtube.com/watch?v=O7eQKSf0LmY",
         "image": "images/original/3-image3.jpg",
-        "title": "Let’s watch a Venus Flytrap catch its prey!"
+        "title": "Let’s watch a Venus Flytrap catch its prey!",
+        "prompt": "Click the TV to watch a video about a Venus Flytrap catching its prey!"
       },
       "partAnnotations": {
         "1": {

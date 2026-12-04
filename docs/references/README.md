@@ -90,3 +90,17 @@ THE BOG plant-finding activity now uses one forest background across the full br
 Only the “Is this a Butterwort?” identification rounds now omit the header and footer. Their photo area uses the entire viewport height while still containing the complete image without cropping. The question, answers, and feedback remain overlaid; other challenge stages retain their existing header and footer.
 
 Each new THE BOG playthrough shuffles the plant-finding prompts and Butterwort identification rounds independently. Every question remains paired with its original answer and appears once in its stage. The shuffled order stays fixed during feedback, retries, and advancement. Play Again resets progress; entering THE BOG in the next game creates a fresh shuffle. This supersedes earlier notes listing a fixed question sequence.
+
+The Information Center now follows the user-supplied mockup: the forest photograph used on the cover page and in THE BOG fills the background, and a translucent brand-teal (`#006682`) panel holds the "Welcome to the Information Center!!" heading, the instructions, and five white plant cards. Each card shows its plant number, photo, common name, and scientific name. Its cream (`#F0E9D9`) "Click me to discover!" button opens that plant's discovery lesson. Completed cards stay fogged and their buttons change to "✓ Discovered". The THE BOG arrow still appears once all five plants are complete.
+
+Each Information Center plant card is a single button. The photo, white card area, and "Click me to discover!" label all open that plant's lesson.
+
+Discovery pages follow a later user example. An instruction line runs across the top. A white, dark-brown-bordered fact box with a teal Previous button sits on the left, and the photo is on the right. The "Enlarge image" button is now a small magnifying-glass icon in the photo's top-right corner and opens the same image viewer. A "Click me to keep going!" tag sits beside it, except on the final discovery.
+
+A Mr. Fly welcome page (screen `welcome`) now sits between the start page and the Information Center, following a user mockup. It shows the forest background, Mr. Fly in a cream circle, his greeting in a translucent cream panel, and an orange "Lets Go!" button that opens the Information Center.
+
+Sundew and Venus Flytrap now have 10 discoveries each. Their videos appear on a separate TV page after Discovery 10 instead of as an eleventh discovery. Clicking the TV opens the YouTube video in a new tab, and hovering over it shows an orange border. Reaching the TV page completes the lesson. Its "Back to Information Center" button returns to the Information Center. Each heading is the `prompt` field in the subject's `video` entry.
+
+The Bladderwort lesson ends with a Mr. Fly quiz, defined in the subject's `quiz` entry in `src/data/game.json` and rendered by `LessonQuiz.jsx`. Its "Take Quiz!" button replaces the final "Back to the Information Center" button. A correct answer fills in a star and moves on after 2 seconds. A wrong answer shows "Not quite! Try again!". Any other subject can get a quiz by adding the same `quiz` entry.
+
+The Pitcher Plant lesson ends with a joke (the subject's `joke` entry, rendered by `PlantJoke.jsx`) instead of a return button. "Click me to keep going!" on the final discovery opens the setup slide. Its arrow reveals the punchline slide, which has the "Click here to go back to the Information Center" button. The cartoon pitcher plant is an inline SVG drawing.
